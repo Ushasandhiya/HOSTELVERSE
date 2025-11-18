@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HostelVerse</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- Floating Emojis -->
+<div id="floating"></div>
+
+<!-- Header -->
+<header>
+  <h1>HostelVerse</h1>
+
+  <!-- Daily Tip -->
+  <p id="dailyTip">Loading tip...</p>
+
+  <!-- Dark Mode Toggle -->
+  <button id="modeToggle" class="small-btn">🌙 Dark Mode</button>
+</header>
+
+<!-- Loader -->
+<div id="loader">✨</div>
+
+<!-- STATUS BADGES -->
+<div id="statusRow">
+  <div class="badge" id="hygieneBadge">Hygiene: -</div>
+  <div class="badge" id="moodBadge">Mess Mood: -</div>
+  <div class="badge" id="alertBadge">Alert: -</div>
+</div>
+
+<!-- MINI NAVIGATION -->
+<nav class="mini-nav">
+  <button onclick="showSection('home')">🏠</button>
+  <button onclick="showSection('mess')">🍽️</button>
+  <button onclick="showSection('report')">⚠️</button>
+  <button onclick="showSection('hygiene')">🧼</button>
+  <button onclick="showSection('polls')">🗳️</button>
+  <button onclick="showSection('heatmap')">🤒</button>
+  <button onclick="showSection('review')">📝</button>
+  <button onclick="showSection('waste')">♻️</button>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home" class="active">
+  <h2 style="margin-bottom:15px;">Quick Actions</h2>
+
+  <div class="home-grid">
+    <div class="home-item" onclick="showSection('mess')">🍽️<br><span>Menu</span></div>
+    <div class="home-item" onclick="showSection('report')">⚠️<br><span>Report</span></div>
+    <div class="home-item" onclick="showSection('hygiene')">🧼<br><span>Hygiene</span></div>
+    <div class="home-item" onclick="showSection('polls')">🗳️<br><span>Polls</span></div>
+    <div class="home-item" onclick="showSection('heatmap')">🤒<br><span>Heatmap</span></div>
+    <div class="home-item" onclick="showSection('review')">📝<br><span>Review</span></div>
+    <div class="home-item" onclick="showSection('waste')">♻️<br><span>Food Waste</span></div>
+  </div>
+
+  <div class="card" style="margin-top:25px;">
+    <h2>Safety Snapshot</h2>
+    <p>Mess Safety Meter</p>
+    <div class="meter"><div class="meter-fill" style="width:72%;"></div></div>
+  </div>
+</section>
+
+<!-- MENU PAGE -->
+<section id="mess">
+  <h2>Today's Menu 🍽️</h2>
+  <ul id="menu-list"></ul>
+
+  <div class="card">
+    <h3>Your Rating</h3>
+    <div class="emoji-row">
+      <span onclick="rate(1)">🤢</span>
+      <span onclick="rate(2)">😐</span>
+      <span onclick="rate(3)">😊</span>
+      <span onclick="rate(4)">🤤</span>
+    </div>
+    <input id="comment" placeholder="Optional comment..." />
+    <button onclick="submitRating()">Submit</button>
+  </div>
+</section>
+
+<!-- REPORT PAGE -->
+<section id="report">
+  <h2>Report Issue ⚠️</h2>
+
+  <select id="issueType">
+    <option>Stale food</option>
+    <option>Unclean area</option>
+    <option>Undercooked food</option>
+    <option>Allergen Mislabel</option>
+    <option>Other</option>
+  </select>
+
+  <textarea id="symptomInput" placeholder="Symptoms (if any)"></textarea>
+
+  <select id="mealType">
+    <option>Breakfast</option>
+    <option>Lunch</option>
+    <option>Snacks</option>
+    <option>Dinner</option>
+  </select>
+
+  <button onclick="submitReport()">Submit</button>
+</section>
+
+<!-- HYGIENE CHECKLIST -->
+<section id="hygiene">
+  <h2>Hygiene Checklist 🧼</h2>
+  <div id="checks"></div>
+
+  <p>Safety Meter</p>
+  <div class="meter"><div id="hygieneMeter" class="meter-fill"></div></div>
+</section>
+
+<!-- POLLS -->
+<section id="polls">
+  <h2>Community Poll 🗳️</h2>
+
+  <button onclick="vote('A')">Loved it</button>
+  <button onclick="vote('B')">Okay</button>
+  <button onclick="vote('C')">Bad</button>
+
+  <div id="pollResults"></div>
+</section>
+
+<!-- SYMPTOM HEATMAP -->
+<section id="heatmap">
+  <h2>Symptoms Heatmap 🤒</h2>
+  <div id="heatmapBars"></div>
+</section>
+
+<!-- DAILY MESS REVIEW – 5 FLOORS -->
+<section id="review">
+  <h2>Mess Review – Today’s Panel 📝</h2>
+
+  <p id="reviewCountText" style="font-weight:bold; margin-top:5px;">
+    0 / 10 reviews submitted
+  </p>
+
+  <select id="revFloor">
+    <option value="">Select Your Floor</option>
+    <option value="G">Ground Floor</option>
+    <option value="1">1st Floor</option>
+    <option value="2">2nd Floor</option>
+    <option value="3">3rd Floor</option>
+    <option value="4">4th Floor</option>
+  </select>
+
+  <input id="revName" placeholder="Your Name" />
+  <input id="revRoll" placeholder="Roll Number" />
+  <input id="revDept" placeholder="Department" />
+
+  <h3>Your Rating</h3>
+  <div class="emoji-row">
+    <span onclick="setReviewRating(1)">🤢</span>
+    <span onclick="setReviewRating(2)">😐</span>
+    <span onclick="setReviewRating(3)">😊</span>
+    <span onclick="setReviewRating(4)">🤤</span>
+  </div>
+
+  <textarea id="revComment" placeholder="Extra comment (optional)"></textarea>
+
+  <button onclick="submitMessReview()">Submit Review</button>
+</section>
+
+<!-- SUPER CREATIVE FOOD WASTE PAGE -->
+<section id="waste">
+  <h2>Food Waste Awareness ♻️</h2>
+
+  <!-- Falling Leaves -->
+  <div id="leafContainer"></div>
+
+  <!-- Cartoon Rice Bowl -->
+  <div class="rice-box">
+    <img id="riceEmoji" src="eco.jpeg" alt="rice-bowl" />
+    <p id="riceMoodText">Let’s save food today 💚</p>
+  </div>
+
+  <!-- Impact Card -->
+  <div class="card eco-card">
+    <h3>Today's Food Waste</h3>
+    <p id="wasteKg" class="big-num">0 kg</p>
+
+    <div id="plantWrapper">
+      <div id="plantGrow"></div>
+    </div>
+
+    <p id="impactText">Loading impact...</p>
+  </div>
+
+  <!-- Food Breakdown -->
+  <div class="card eco-card">
+    <h3>Approx. Items Wasted Today 🍛</h3>
+    <div id="breakdownList"></div>
+  </div>
+
+  <!-- No Waste Pledge -->
+  <div class="card eco-card">
+    <h3>No Waste Pledge 💚</h3>
+    <button onclick="takeEcoPledge()">I Promise I Won't Waste Food</button>
+    <p id="pledgeMsg"></p>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

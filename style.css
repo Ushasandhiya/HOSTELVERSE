@@ -1,0 +1,369 @@
+/* =============== GENERAL =============== */
+body {
+  margin: 0;
+  padding: 0;
+  background: #FDF7FB;
+  font-family: Arial, sans-serif;
+  color: #5A1E42;
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* =============== HEADER =============== */
+header {
+  padding: 15px;
+}
+
+.small-btn {
+  background: #FF92C2;
+  color: white;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* =============== DARK MODE =============== */
+body.dark {
+  background: #1d1b24;
+  color: #f2d9ff;
+}
+
+body.dark nav {
+  background: #3c3547;
+}
+
+body.dark nav button {
+  background: #a862ff;
+}
+
+body.dark .card {
+  background: #2a2733;
+}
+
+body.dark .home-item {
+  background: #2a2733;
+  color: #f2d9ff;
+}
+
+body.dark input, 
+body.dark select, 
+body.dark textarea {
+  background: #2f2a38;
+  color: white;
+  border-color: #a862ff;
+}
+
+/* =============== STATUS BADGES =============== */
+#statusRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.badge {
+  padding: 8px 14px;
+  background: white;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+}
+
+body.dark .badge {
+  background: #312a3b;
+}
+
+/* =============== MINI NAV =============== */
+.mini-nav {
+  background: #F7DFF1;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mini-nav button {
+  background: #FF92C2;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  transition: .15s;
+}
+
+.mini-nav button:hover {
+  transform: scale(1.15);
+}
+
+/* =============== SECTIONS =============== */
+section {
+  display: none;
+  padding: 20px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: 0.35s;
+}
+
+section.active {
+  display: block;
+  opacity: 1;
+  transform: translateX(0px);
+}
+
+/* =============== LOADER =============== */
+#loader {
+  position: fixed;
+  top: 45%;
+  left: 48%;
+  font-size: 38px;
+  animation: spin 1s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* =============== HOME GRID =============== */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  justify-items: center;
+  margin-top: 10px;
+}
+
+.home-item {
+  background: white;
+  width: 90px;
+  height: 90px;
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 28px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.home-item span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #5A1E42;
+}
+
+.home-item:active {
+  transform: scale(0.92);
+}
+
+/* =============== CARD =============== */
+.card {
+  background: white;
+  padding: 15px;
+  margin: 15px auto;
+  width: 90%;
+  border-radius: 16px;
+  box-shadow: 0px 5px 15px rgba(255, 100, 180, 0.25);
+}
+
+/* =============== METER BAR =============== */
+.meter {
+  width: 80%;
+  height: 12px;
+  background: #FAD4E8;
+  border-radius: 999px;
+  margin: 10px auto;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: #FF75B5;
+  border-radius: 999px;
+  transition: 0.4s;
+}
+
+/* =============== INPUTS =============== */
+input, select, textarea {
+  width: 80%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #FFB7D9;
+  margin-top: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+textarea {
+  height: 80px;
+}
+
+/* =============== BUTTONS =============== */
+button {
+  margin-top: 10px;
+  background: #FF8BC2;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+button:active {
+  transform: scale(0.92);
+}
+
+/* =============== EMOJI RATING =============== */
+.emoji-row span {
+  font-size: 35px;
+  cursor: pointer;
+  margin: 0 8px;
+  transition: .15s;
+}
+
+.emoji-row span:hover {
+  transform: scale(1.3);
+}
+
+/* =============== CHECKLIST =============== */
+#checks p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+/* =============== FLOATING EMOJIS =============== */
+#floating span {
+  position: fixed;
+  top: -10%;
+  font-size: 22px;
+  opacity: 0.9;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* =====================================================
+        FOREST ECO THEME — SUPER CREATIVE WASTE PAGE
+====================================================== */
+
+.eco-card {
+  background: #0F2A18;
+  color: #CFFFE2;
+  border: 1px solid #1c5a35;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.4);
+}
+
+body.dark .eco-card {
+  background: #0B1F13;
+}
+
+.rice-box img {
+  width: 110px;
+}
+
+#riceMoodText {
+  font-size: 15px;
+  margin-top: 6px;
+  font-weight: bold;
+  color: #0F2A18;
+}
+
+/* Growing Plant */
+#plantWrapper {
+  width: 85%;
+  height: 70px;
+  background: #16351f;
+  margin: 10px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#plantGrow {
+  background: linear-gradient(to top, #1faa4d, #bfffc7);
+  width: 100%;
+  height: 0%;
+  transition: .8s;
+}
+
+/* Impact text */
+#impactText {
+  margin-top: 8px;
+  color: #CFFFE2;
+  font-weight: bold;
+}
+
+/* Breakdown */
+.break-item {
+  display: flex;
+  justify-content: space-between;
+  background: #16351f;
+  padding: 8px 12px;
+  margin: 5px 0;
+  border-radius: 10px;
+}
+
+/* Falling Leaves */
+#leafContainer span {
+  position: fixed;
+  top: -10%;
+  font-size: 25px;
+  animation: leafFall linear infinite;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes leafFall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+#pledgeMsg {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #b3ffcb;
+  font-size: 15px;
+}
+
+.big-num {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 6px;
+  color: #bfffe1;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 600px) {
+  .home-item {
+    width: 85px;
+    height: 85px;
+    font-size: 26px;
+  }
+
+  input, textarea, select {
+    width: 90%;
+  }
+
+  .card {
+    width: 95%;
+  }
+}
